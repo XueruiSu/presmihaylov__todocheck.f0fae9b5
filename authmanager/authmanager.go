@@ -1,0 +1,82 @@
+package authmanager
+
+import (
+	"bufio"
+	"fmt"
+	"os"
+	"strings"
+	"syscall"
+
+	"github.com/preslavmihaylov/todocheck/authmanager/authstore"
+	"github.com/preslavmihaylov/todocheck/config"
+	"github.com/preslavmihaylov/todocheck/issuetracker"
+	"golang.org/x/crypto/ssh/terminal"
+)
+
+const (
+	authTokenEnvVariable = "TODOCHECK_AUTH_TOKEN"
+)
+
+// AcquireToken stores the issue tracker's auth token based on the auth type specified
+func AcquireToken(cfg *config.Local, tracker issuetracker.IssueTracker) error {
+	if !cfg.Auth.Type.IsValid() {
+		return fmt.Errorf("invalid auth type: %q. valid auth types are: %q", cfg.Auth.Type, config.ValidAuthTypes)
+	} else if cfg.Auth.Type == config.AuthTypeNone {
+		return nil
+	}
+
+	tokenKey := cfg.Origin
+	if cfg.Auth.Type == config.AuthTypeOffline {
+		tokenKey = cfg.Auth.OfflineURL
+	}
+
+	instructions := tracker.TokenAcquisitionInstructions()
+	if instructions == "" {
+		panic("It's on us! We don't know how to handle this authentication token type." +
+			" Please file an issue here - https://github.com/preslavmihaylov/todocheck/issues/new")
+	}
+
+	return acquireToken(cfg.Auth, tokenKey, instructions)
+}
+
+func acquireToken(authCfg *config.Auth, tokenKey string, instructions string) error {
+	store, err := authstore.CreateIfNotExists(authCfg.TokensCache, authstore.DefaultConfigPermissions)
+	if err != nil {
+		return fmt.Errorf("couldn't read auth tokens config: %w", err)
+	}
+
+	if envToken := os.Getenv(authTokenEnvVariable); envToken != "" {
+		authCfg.Token = envToken
+		return nil
+	} else if store.Tokens[tokenKey] != "" {
+		authCfg.Token = store.Tokens[tokenKey]
+		return nil
+	}
+
+	fmt.Printf("%s\nToken: ", instructions)
+	tokenBs, err := readPassword()
+	if err != nil {
+		return fmt.Errorf("couldn't acquire token: %w", err)
+	}
+
+	fmt.Println()
+	return setAndPersistToken(authCfg, store, tokenKey, strings.TrimSpace(string(tokenBs)))
+}
+
+// Make token input scriptable, while preserving the hidden prompt behavior for users
+// https://github.com/golang/go/issues/19909#issuecomment-399409958
+func readPassword() ([]byte, error) {
+	fd := int(syscall.Stdin)
+	if terminal.IsTerminal(fd) {
+		return terminal.ReadPassword(fd)
+	}
+
+	reader := bufio.NewReader(os.Stdin)
+	return reader.ReadBytes('\n')
+}
+
+func setAndPersistToken(authCfg *config.Auth, store *authstore.Config, key, token string) error {
+	authCfg.Token = token
+	store.Tokens[key] = authCfg.Token
+	return store.Save(authCfg.TokensCache)
+}

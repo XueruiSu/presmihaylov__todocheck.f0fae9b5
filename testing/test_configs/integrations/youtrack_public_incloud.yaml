@@ -1,0 +1,4 @@
+origin: pmihaylov.myjetbrains.com
+issue_tracker: YOUTRACK
+auth:
+  type: apitoken
