@@ -72,9 +72,9 @@ func (it *IssueTracker) issueAPIOrigin() string {
 		tokens = append([]string{"https:"}, tokens...)
 	}
 
-	scheme, project := tokens[0], tokens[3]
+	scheme, project := tokens[0], tokens[4]
 	if tokens[2] == "n" {
-		project = tokens[4]
+		project = tokens[3]
 	}
 
 	return fmt.Sprintf("%s//www.pivotaltracker.com/services/v5/projects/%s/stories/", scheme, project)
