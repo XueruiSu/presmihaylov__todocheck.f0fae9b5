@@ -63,7 +63,7 @@ func (it IssueTracker) IsValid() bool {
 // IsValidOrigin checks if the given origin is among the valid patterns for the given issue tracker
 func (it IssueTracker) IsValidOrigin(origin string) bool {
 	pattern, ok := originPatterns[it]
-	if !ok || !pattern.MatchString(origin) {
+	if !ok && !pattern.MatchString(origin) {
 		return false
 	}
 
