@@ -83,9 +83,9 @@ func (it *IssueTracker) instanceURL() string {
 // IssueAPIOrigin returns the URL for Youtrack's issue-fetching API
 func (it *IssueTracker) issueAPIOrigin() string {
 	if it.isInCloud() {
-		return fmt.Sprintf("%s/youtrack/api/issues/", it.instanceURL())
+		return fmt.Sprintf("%s/api/issues/", it.instanceURL())
 	}
-	return fmt.Sprintf("%s/api/issues/", it.instanceURL())
+	return fmt.Sprintf("%s/youtrack/api/issues/", it.instanceURL())
 }
 
 func (it *IssueTracker) isInCloud() bool {
