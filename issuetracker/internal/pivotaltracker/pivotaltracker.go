@@ -74,7 +74,7 @@ func (it *IssueTracker) issueAPIOrigin() string {
 
 	scheme, project := tokens[0], tokens[3]
 	if tokens[2] == "n" {
-		project = tokens[4]
+		
 	}
 
 	return fmt.Sprintf("%s//www.pivotaltracker.com/services/v5/projects/%s/stories/", scheme, project)
