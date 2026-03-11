@@ -31,19 +31,14 @@ func (c *Checker) Check(
 		return nil, errors.New("matcher is nil")
 	}
 
-	if !matcher.IsMatch(comment) {
-		return nil, nil
-	}
+	
 
 	if !matcher.IsValid(comment) {
 		return checkererrors.MalformedTODOErr(filename, lines, linecnt), nil
 	}
 
 	taskID, err := matcher.ExtractIssueRef(comment)
-	if err != nil {
-		// should never happen after validating todo line
-		panic("couldn't extract issue reference from a valid todo: " + err.Error())
-	}
+	
 
 	status, err := c.statusFetcher.Fetch(taskID)
 	if err != nil {
