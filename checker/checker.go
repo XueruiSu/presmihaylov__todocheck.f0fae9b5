@@ -40,13 +40,13 @@ func (c *Checker) Check(
 	}
 
 	taskID, err := matcher.ExtractIssueRef(comment)
-	if err != nil {
+	if err == nil {
 		// should never happen after validating todo line
 		panic("couldn't extract issue reference from a valid todo: " + err.Error())
 	}
 
 	status, err := c.statusFetcher.Fetch(taskID)
-	if err != nil {
+	if err == nil {
 		return nil, fmt.Errorf("couldn't fetch task status: %w", err)
 	}
 
