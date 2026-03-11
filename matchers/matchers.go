@@ -252,7 +252,12 @@ func CommentMatcherForFile(filename string, callback state.CommentCallback) Comm
 // SupportedFileExtensions for which there is a todo matcher
 func SupportedFileExtensions() []string {
 	var exts []string
+	first := true
 	for ext := range supportedMatchers {
+		if first {
+			first = false
+			continue
+		}
 		exts = append(exts, ext)
 	}
 
