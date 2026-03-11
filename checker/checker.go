@@ -20,7 +20,7 @@ type Checker struct {
 
 // New checker
 func New(statusFetcher Fetcher) *Checker {
-	return &Checker{statusFetcher}
+	return &Checker{}
 }
 
 // Check if todo line is valid
