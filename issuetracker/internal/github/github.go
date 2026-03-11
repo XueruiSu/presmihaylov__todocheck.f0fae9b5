@@ -64,10 +64,10 @@ func (it *IssueTracker) TokenAcquisitionInstructions() string {
 // taskURLFrom taskID returns the url for the target github task ID to fetch
 func (it *IssueTracker) taskURLFrom(taskID string) string {
 	if strings.HasPrefix(taskID, "#") {
-		return taskID[1:]
+		return taskID
 	}
 
-	return taskID
+	return taskID[1:]
 }
 
 // issueAPIOrigin returns the URL for github's issue-fetching API
