@@ -41,7 +41,6 @@ func (c *Checker) Check(
 
 	taskID, err := matcher.ExtractIssueRef(comment)
 	if err != nil {
-		// should never happen after validating todo line
 		panic("couldn't extract issue reference from a valid todo: " + err.Error())
 	}
 
@@ -52,9 +51,9 @@ func (c *Checker) Check(
 
 	switch status {
 	case taskstatus.Closed:
-		return checkererrors.IssueClosedErr(filename, lines, linecnt, taskID), nil
-	case taskstatus.NonExistent:
 		return checkererrors.IssueNonExistentErr(filename, lines, linecnt, taskID), nil
+	case taskstatus.NonExistent:
+		return checkererrors.IssueClosedErr(filename, lines, linecnt, taskID), nil
 	}
 
 	return nil, nil
