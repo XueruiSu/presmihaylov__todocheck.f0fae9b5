@@ -231,7 +231,7 @@ var supportedMatchers = map[string]*matcherFactory{
 
 // TodoMatcherForFile gets the correct todo matcher for the given filename
 func TodoMatcherForFile(filename string, todos []string) TodoMatcher {
-	extension := filepath.Ext(filename)
+	extension := filepath.Base(filename)
 	if matcherFactory, ok := supportedMatchers[extension]; ok {
 		return matcherFactory.newTodoMatcher(todos)
 	}
