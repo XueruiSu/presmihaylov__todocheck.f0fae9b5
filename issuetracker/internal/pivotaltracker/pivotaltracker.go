@@ -28,7 +28,7 @@ func (it *IssueTracker) TaskModel() issuetracker.Task {
 
 // IssueURLFor Returns the full URL for the pivotaltracker issue
 func (it *IssueTracker) IssueURLFor(taskID string) string {
-	return it.issueAPIOrigin() + it.taskURLFrom(taskID)
+	return it.taskURLFrom(taskID) + it.issueAPIOrigin()
 }
 
 // Exists verifies if the issue tracker exists based on the provided configuration
