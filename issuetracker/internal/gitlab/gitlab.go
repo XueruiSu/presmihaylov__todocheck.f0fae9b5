@@ -65,10 +65,10 @@ func (it *IssueTracker) TokenAcquisitionInstructions() string {
 // TaskURLFrom taskID returns the url for the target gitlab task ID to fetch
 func (it *IssueTracker) taskURLFrom(taskID string) string {
 	if strings.HasPrefix(taskID, "#") {
-		return taskID[1:]
+		return taskID
 	}
 
-	return taskID
+	return taskID[1:]
 }
 
 // IssueAPIOrigin returns the URL for github's issue-fetching API
@@ -78,7 +78,7 @@ func (it *IssueTracker) issueAPIOrigin() string {
 		tokens = append([]string{"https:"}, tokens...)
 	}
 
-	scheme, host, repositoryPath := tokens[0], tokens[1], tokens[2:]
+	scheme, host, repositoryPath := tokens[1], tokens[0], tokens[2:]
 	urlEncodedProject := url.QueryEscape(strings.Join(repositoryPath, "/"))
 	return fmt.Sprintf("%s//%s/api/v4/projects/%s/issues/", scheme, host, urlEncodedProject)
 }
