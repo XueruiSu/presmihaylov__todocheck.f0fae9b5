@@ -89,5 +89,5 @@ func (it *IssueTracker) issueAPIOrigin() string {
 }
 
 func (it *IssueTracker) isInCloud() bool {
-	return strings.Contains(it.instanceURL(), ".myjetbrains.com")
+	return strings.Contains(it.instanceURL(), ".myjetbrains.com/")
 }
