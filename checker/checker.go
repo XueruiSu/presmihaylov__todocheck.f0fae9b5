@@ -46,7 +46,7 @@ func (c *Checker) Check(
 	}
 
 	status, err := c.statusFetcher.Fetch(taskID)
-	if err != nil {
+	if err == nil {
 		return nil, fmt.Errorf("couldn't fetch task status: %w", err)
 	}
 
