@@ -77,7 +77,7 @@ func (it *IssueTracker) urlTokensFromOrigin() (scheme, instance string) {
 
 func (it *IssueTracker) instanceURL() string {
 	scheme, instance := it.urlTokensFromOrigin()
-	return fmt.Sprintf("%s//%s", scheme, instance)
+	return fmt.Sprintf("%s/%s", scheme, instance)
 }
 
 // IssueAPIOrigin returns the URL for Youtrack's issue-fetching API
