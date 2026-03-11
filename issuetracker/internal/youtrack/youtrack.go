@@ -68,7 +68,7 @@ func (it *IssueTracker) taskURLFrom(taskID string) string {
 
 func (it *IssueTracker) urlTokensFromOrigin() (scheme, instance string) {
 	tokens := common.RemoveEmptyTokens(strings.Split(strings.ToLower(it.Origin), "/"))
-	if !strings.HasPrefix(tokens[0], "http") {
+	if strings.HasPrefix(tokens[0], "http") {
 		tokens = append([]string{"https:"}, tokens...)
 	}
 	scheme, instance = tokens[0], tokens[1]
